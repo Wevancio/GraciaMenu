@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gracia Café · Menú · Nogales, Sonora</title>
+  <meta name="description" content="Menú digital de Gracia Café: café, bebidas, pizzas a la leña, postres y sándwiches en Nogales, Sonora.">
+  <meta name="theme-color" content="#3d4829">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="leaf" viewBox="0 0 34 18"><path d="M1 9C9 0 25 0 33 9C25 18 9 18 1 9Z"/></symbol>
+    <symbol id="branch" viewBox="0 0 110 230">
+      <path d="M55 230C53 170 50 100 60 4" stroke="currentColor" stroke-width="2.5" fill="none"/>
+      <use href="#leaf" width="44" height="23" transform="translate(53 190) rotate(-35)"/>
+      <use href="#leaf" width="44" height="23" transform="translate(53 172) rotate(215)"/>
+      <use href="#leaf" width="42" height="22" transform="translate(52 140) rotate(-40)"/>
+      <use href="#leaf" width="42" height="22" transform="translate(52 120) rotate(220)"/>
+      <use href="#leaf" width="38" height="20" transform="translate(54 88) rotate(-45)"/>
+      <use href="#leaf" width="38" height="20" transform="translate(55 66) rotate(225)"/>
+      <use href="#leaf" width="32" height="17" transform="translate(58 34) rotate(-60)"/>
+      <use href="#leaf" width="30" height="16" transform="translate(60 8) rotate(250)"/>
+    </symbol>
+  </svg>
+
+  <header class="top">
+    <a href="#" class="brand" aria-label="Gracia Café, inicio"><img src="assets/dove.png" alt="" width="51" height="24"> GRACIA <small>CAFÉ</small></a>
+    <span class="status" id="status"></span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <svg class="branch br1" aria-hidden="true"><use href="#branch"/></svg>
+      <svg class="branch br2" aria-hidden="true"><use href="#branch"/></svg>
+      <div class="logo">
+        <!-- Guarda el logo del cliente como assets/logo.png y reemplaza al texto de abajo -->
+        <img src="assets/logo.png" alt="Gracia Café" onerror="this.remove()">
+        <div class="wordmark" aria-label="Gracia Café">
+          <span class="wm">GRACIA</span>
+          <span class="cafe">CAFÉ</span>
+          <span class="rule"><svg width="18" height="18" viewBox="0 0 34 34" aria-hidden="true"><use href="#leaf" width="22" height="12" transform="translate(6 28) rotate(-60)"/><use href="#leaf" width="18" height="10" transform="translate(14 22) rotate(-15)"/></svg></span>
+        </div>
+      </div>
+      <p class="lede">Café, bebidas y pizzas a la leña<br>en Nogales, Sonora.</p>
+      <div class="actions">
+        <a class="btn light" id="order" href="#" target="_blank" rel="noopener">Ordena &amp; recoge</a>
+        <a class="btn ghost light" href="#menu">Ver el menú</a>
+      </div>
+    </section>
+
+    <section class="showcase" aria-labelledby="sc-title">
+      <svg class="branch br3" aria-hidden="true"><use href="#branch"/></svg>
+      <p class="eyebrow">Hecho frente a ti</p>
+      <h2 id="sc-title">Míralo antes de pedirlo</h2>
+      <p class="lede">Toca una bebida, una pizza o un sándwich: se prepara aquí mismo y te enseña lo que lleva.</p>
+      <div class="carousel" id="carousel"></div>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <svg class="branch br4" aria-hidden="true"><use href="#branch"/></svg>
+      <h2 id="menu-title" class="menu-title">Menú</h2>
+      <p class="menu-sub">GRACIA <svg width="22" height="12" aria-hidden="true"><use href="#leaf" width="22" height="12"/></svg> CAFÉ</p>
+      <label class="search">
+        <span class="sr">Buscar en el menú</span>
+        <input type="search" id="q" placeholder="Busca: matcha, mocha, pizza…" autocomplete="off">
+      </label>
+      <div class="chipbar">
+        <button class="chip-arrow" id="cprev" aria-label="Categorías anteriores" hidden>‹</button>
+        <nav class="chips" id="chips" aria-label="Categorías"></nav>
+        <button class="chip-arrow" id="cnext" aria-label="Más categorías" hidden>›</button>
+      </div>
+      <div id="sections"></div>
+      <section class="extras" id="extras" aria-label="Extras"></section>
+      <p class="empty" id="empty" hidden>No encontramos nada con esa búsqueda.</p>
+    </section>
+  </main>
+
+  <footer class="visit">
+    <svg class="branch br5" aria-hidden="true"><use href="#branch"/></svg>
+    <p class="verse"><em>“Por la gracia de Dios soy lo que soy.”</em><br><span>1 Corintios 15:10</span></p>
+    <h2>Visítanos</h2>
+    <p id="address"></p>
+    <p>Lun–Sáb 9 am – 11 pm<br>Dom 12 pm – 11 pm</p>
+    <div class="actions">
+      <a class="btn light" id="maps" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn ghost light" id="ig" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sh-name">
+    <div class="sh-head">
+      <button class="icon" id="prev" aria-label="Anterior">‹</button>
+      <span id="count"></span>
+      <button class="icon" id="next" aria-label="Siguiente">›</button>
+      <button class="icon close" id="close" aria-label="Cerrar">✕</button>
+    </div>
+    <p class="eyebrow" id="sh-cat"></p>
+    <h3 id="sh-name" tabindex="-1" autofocus></h3>
+    <button class="stage" id="stage" aria-label="Ver de nuevo cómo se prepara"></button>
+    <div class="legend" id="legend"></div>
+    <p class="sh-desc" id="sh-desc"></p>
+    <div class="sh-foot">
+      <span class="price" id="sh-price"></span>
+      <a class="btn" id="sh-order" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </div>
+  </dialog>
+
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
